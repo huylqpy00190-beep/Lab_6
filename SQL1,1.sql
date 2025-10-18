@@ -1,0 +1,26 @@
+CREATE DATABASE HRM;
+GO
+USE HRM;
+Go
+
+CREATE TABLE Departments(
+    Id CHAR(3) NOT NULL,
+    Name NVARCHAR(50) NOT NULL,
+    Description NVARCHAR(255) NULL,
+    PRIMARY KEY(Id)
+);
+
+CREATE TABLE Employees(
+    Id VARCHAR(20) NOT NULL,
+    Password NVARCHAR(50) NOT NULL,
+    Fullname NVARCHAR(50) NOT NULL,
+    Photo NVARCHAR(50) NOT NULL,
+    Gender BIT NOT NULL,
+    Birthday DATE NOT NULL,
+    Salary FLOAT NOT NULL,
+    DepartmentId CHAR(3) NOT NULL,
+    PRIMARY KEY(Id),
+    FOREIGN KEY(DepartmentId) REFERENCES Departments(Id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);

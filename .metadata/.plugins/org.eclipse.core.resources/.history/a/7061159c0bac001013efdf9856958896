@@ -1,0 +1,15 @@
+package Bai2;
+
+public class TestSelect {
+	try {
+        String sql = "SELECT * FROM Departments";
+        ResultSet rs = Jdbc.executeQuery(sql);
+        while (rs.next()) {
+            System.out.println(rs.getString("Id") + " - " + rs.getString("Name"));
+        }
+        rs.getStatement().getConnection().close(); // Đóng kết nối
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+	
+}
